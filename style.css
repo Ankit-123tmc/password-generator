@@ -1,0 +1,316 @@
+* ,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'League Spartan', sans-serif;
+}
+
+:root {
+    --dk-violet: hsl(268, 75%, 9%);
+    --lt-violet: hsl(268, 47%, 21%);
+    --lt-violet2: hsl(281, 89%, 26%);
+    --vb-violet: hsl(285, 91%, 52%);
+    --vb-violet2: hsl(290, 70%, 36%);
+
+    --vb-yellow: hsl(52, 100%, 62%);
+
+    --pl-white: hsl(0, 0%, 100%);
+
+    --vb-cyan: hsl(176, 100%, 44%);
+    --vb-cyan2: hsl(177, 92%, 70%);
+
+    --dk-text: hsl(198, 20%, 13%);
+}
+
+
+body {
+    width: 100vw;
+    min-height: 100vh;
+    /* display flex because ye center ma ho sake  aline or justify contant */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(231deg, rgba(22, 6, 40, 1) 0%, rgba(52, 28, 79, 1) 50%, rgba(88, 7, 125, 1) 100%);
+}
+
+.container {
+    width : 90%;
+    max-width: 450px;
+}
+
+h1 {
+    color: var(--pl-white);
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.display-container {
+    /* sabse jarure line  isk ke bina linecoinyainer ka bhar he rahay gi */
+    position: relative;
+    background-color: var(--dk-violet);
+    /* border curve hote ha */
+    border-radius: 1rem; 
+/* line ko necha se 3d ma dekta ha ya or line   */
+    border-bottom: 0.35rem solid var(--lt-violet2);
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    padding-top: 0.35rem;
+}
+
+.display {
+    width: 100%;
+    /* transparent colour karne ke lea */
+    background-color: transparent;
+    padding:  1.15rem 1rem;
+    color: var(--vb-yellow);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 30px;
+    letter-spacing: 1px;
+    padding-right: 3.25rem;
+    border:none;
+}
+.display::placeholder{
+    /* placehoolder mhe postion absolute because overlap karvana chate ha */
+    position:absolute;
+    top: 50%;
+    left: 1.5rem;
+    font-size: 1.5rem;
+    line-height:30px;
+    color: var(--vb-yellow);
+    opacity: 0.65;
+    text-transform: uppercase;
+}
+
+ /* colour line yello kar rahe ha  */
+.display-container button{
+    position:relative;
+    top:50%;
+    right:1.5rem;
+    transform: translateY(-50%);
+
+}
+
+/* cointAiner daba*/
+.input-container {
+    width:100%;
+    background-color: var(--dk-violet);
+    /* for round curve */
+    border-radius: 1rem;
+    padding: 2rem;
+    border-bottom: 0.35rem solid var(--lt-violet2);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* text and copy botten in one line only  using space between property */
+.length-container{
+    display: flex;
+    /* text exterm corner per le jna  */
+    justify-content: space-between;
+    align-items:  center;
+}
+
+/* password length container  */
+.length-container p:nth-child(1) {
+    color:var(--pl-white);
+    font-size: 1.5rem;
+}
+
+/* data length number */
+.length-container p:nth-child(2) {
+    color:var(--vb-yellow);
+    font-size: 1.5rem;
+}
+
+/* strength  section  */
+.strength-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.75rem;
+    margin-bottom: 2rem;
+}
+/* strength wale ka paragraph white colour wala  */
+.strength-container p {
+    color: var(--pl-white);
+    font-size: 1.5rem;
+}
+/* data indicator wala buttum lal green wale condition  */
+.indicator{
+    width:1.5rem;
+    height:1.5rem;
+    border-radius: 50%;
+    /* phala white  ya  gray rak lo */
+    background-color: var(--pl-white);
+    /* yhe chamakna ya glow kar ne ke leya */
+    box-shadow: 0px 0px 12px 1px rgba(255, 255, 255, 0.5);
+
+}
+
+/* last ma botton generate kaar ha  */
+.generateButton {
+    width: 100%;
+    padding: 1rem 0;
+    /* background pura blue  */
+    background-color: var(--vb-violet);
+    text-align: center ;
+    /* cone or corner curve hojate ha tekw nahi hote  */
+    border-radius: 0.75rem;
+    /* at the end of box the line come so that it look 3d */
+    border-bottom: 0.35rem solid var(--vb-yellow);
+    /* text upeercase hoga ya lower or kisi or jasa */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--vb-yellow);
+    font-weight:600;
+    font-size: 1.25rem;
+    cursor: pointer;
+
+}
+
+/* white colour ka daba  khale pada ha uas ko select karna  */
+.check {
+    display: flex;
+    align-items: center;
+    gap: 0 1rem;
+    margin: 5px 0;
+}
+
+/* apne man marje se karuga */
+.check input{
+    /* ma apna aap kar la thu kuch mat kar i will hand my own */
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--vb-cyan);
+    /* curser pointer yaar phele select fir jab select kara ho tho arror or curser pointer  */
+    cursor: pointer;
+    /* position relative matlab tick ko box per overlap karna ha na mere jaan  */
+    /* nearest insector non static hone chahya */
+    position: relative;
+    border-radius: 0.35rem;
+}
+
+/* box ka background kasa hoga */
+.check input:checked{
+    background-color: var(--vb-cyan);
+}
+
+/* box ke upper koi symbol ya select karne ke lea */
+/* befor ko css mhe pseudo selector bolte ha  */
+.check input:checked::before{
+    content: '*';
+    position: absolute;
+    color: var(--dk-text);
+    /* font because its char */
+    font-size:1.05rem;
+    font-weight: 600;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%, -50%);
+}
+
+.check label {
+    color: var(--pl-white);
+    font-size: 1.25rem;
+    letter-spacing: 0.75px;
+}
+
+.copyBtn{
+    background-color: transparent;
+    border:none;
+    outline:none;
+    cursor: pointer;
+    position: absolute;
+    top :50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.tooltip{
+    position: absolute;
+    background-color: var(--vb-violet2);
+    color: var(--vb-yellow);
+    font-size: 1.25rem;
+    top: -35px;
+    left: -25px;
+    padding: 5px 10px;
+    border-radius: 1rem;
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: bottom;
+    transition: all 250ms ease-in-out;
+}
+
+.tooltip.active {
+    opacity: 1;
+    transform: scale(1);
+
+}
+
+.slider{
+    appearance: none;
+    width: 100%;
+    height: 0.75rem;
+    cursor: pointer;
+    background-color: var(--lt-violet);
+    border-radius: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    background-image: linear-gradient(var(--vb-violet), var(--vb-violet));
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+}
+
+/*  slider ka upper dot sa ha jis se slide kar kar non change hota su ko thum bolte ha  */
+.slider::-webkit-slider-thumb {
+    position: relative;
+    z-index:1;
+    /* not do anythink remain normall changes will done from my side  */
+    -webkit-appearance: none;
+    height: 2rem;
+    width: 2rem;
+    /* for making a circle  */
+    border-radius: 50%;
+    /* circle ka colour yellow */
+    background-color: var(--vb-yellow);
+    cursor: pointer;
+    margin-top: -3px;
+    box-shadow:0px 0px 20px 0px rgba(255, 229, 61, 0.50);
+    /* for making all smooth  */
+    transition: all 100ms ease-in;
+}
+
+/* slider ka ass pas se chamakle light  shineing the line  */
+.slider:focus{
+    outline: 3px solid var(--vb-yellow);
+}
+
+/* thum ko move kar rahe ha tho black ho jara ha  */
+.slider::-webkit-slider-thumb:hover{
+    outline: 3px solid var(--vb-yellow);
+    background-color: var(--dk-violet);
+    box-shadow: 0px 0px 25px 5px rgba(255,229, 61, 0.80);
+
+}
+
+    
+
+
+
+
+
+
+
+
+
